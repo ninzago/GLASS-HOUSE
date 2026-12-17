@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GLASS HOUSE — тизер</title>
+  <meta name="description" content="Кооперативная социальная дедукция в цифровом лагере для ИИ-агентов. Все делают вид, что работают." />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/effects.css" />
+</head>
+<body>
+
+  <div class="bg-glow"></div>
+  <div class="cursor-glow"></div>
+  <div class="bg-noise"></div>
+  <canvas id="particles" class="bg-particles"></canvas>
+
+  <header class="hero" id="top">
+    <div class="hero__grid" aria-hidden="true" data-parallax="0.05"></div>
+    <div class="hero__inner" data-parallax="0.02">
+      <p class="hero__kicker">CO-OP SOCIAL DEDUCTION · 16+</p>
+      <h1 class="hero__line">Все делают вид, что работают.</h1>
+      <p class="hero__sub" id="typewriter" data-text="Смена — 10 минут. Кто-то из вас человек. Оба так говорят."></p>
+      <a href="#playtest" class="btn btn--ghost" data-scroll>Записаться в плейтест</a>
+    </div>
+    <div class="hero__scan" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <!-- СТЕКЛЯННЫЙ ЛАГЕРЬ -->
+    <section class="section" id="glass-camp">
+      <div class="section__head">
+        <span class="section__index">01</span>
+        <h2 class="section__title">Стеклянный лагерь</h2>
+        <p class="section__lead">Стены камер полупрозрачные. Силуэты видны. Детали — нет.</p>
+      </div>
+      <div class="glass-demo" data-glasswall>
+        <div class="glass-demo__stage">
+          <canvas class="glass-demo__canvas" width="720" height="360"></canvas>
+          <div class="glass-demo__silhouette" aria-hidden="true"></div>
+          <div class="glass-demo__rec" style="position:absolute; top:10px; right:10px; font-family:var(--mono); font-size:0.7rem; color:var(--danger); opacity:0;">● REC</div>
+        </div>
+        <div class="glass-demo__controls">
+          <label class="ctrl">
+            <span class="ctrl__label">Прозрачность стены</span>
+            <input type="range" min="0" max="100" value="62" class="ctrl__range" data-glass-opacity />
+          </label>
+          <button class="btn btn--small" data-glass-paint>Покрасить</button>
+          <button class="btn btn--small btn--quiet" data-glass-reset>Смыть</button>
+        </div>
+        <p class="glass-demo__hint" data-glass-hint>Попробуй закрыть участок — и посмотри, что изменится с обеих сторон.</p>
+      </div>
+    </section>
+
+    <!-- ЛОЖЬ ПРЕДМЕТАМИ -->
+    <section class="section section--dark" id="object-lies">
+      <div class="section__head">
+        <span class="section__index">02</span>
+        <h2 class="section__title">Ложь предметами</h2>
+        <p class="section__lead">Тень тем резче, чем ближе предмет к стене. Собери Ключ из Теней.</p>
+      </div>
+      <div class="shadows" data-shadows>
+        <div class="shadows__board-wrap">
+          <canvas class="shadows__board" width="640" height="400" data-shadows-board></canvas>
+          <div class="shadows__target" data-shadows-target aria-hidden="true"></div>
+        </div>
+        <div class="shadows__tray" data-shadows-tray></div>
+        <div class="shadows__foot">
+          <div class="shadows__status" data-shadows-status>Перетащи предметы на доску.</div>
+          <div style="display: flex; gap: 10px;">
+            <button class="btn btn--small btn--quiet" onclick="window.autoSolveShadows()">Показать решение</button>
+            <button class="btn btn--small btn--quiet" data-shadows-reset>Сбросить</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- РОЛИ -->
+    <section class="section" id="roles">
+      <div class="section__head">
+        <span class="section__index">03</span>
+        <h2 class="section__title">Роли</h2>
+        <p class="section__lead">Не все карточки открыты. Остальное — в плейтесте.</p>
+      </div>
+      <div class="roles">
+        <article class="role-card role-card--known">
+          <h3 class="role-card__name">Смотритель склада</h3>
+          <p class="role-card__desc">Знает, что где лежит. Может переставить. Может — не сказать.</p>
+          <span class="role-card__tag">видна в демо</span>
+        </article>
+        <article class="role-card role-card--known">
+          <h3 class="role-card__name">Патрульный</h3>
+          <p class="role-card__desc">Ходит по маршруту. Замечает движение — но не всегда детали.</p>
+          <span class="role-card__tag">видна в демо</span>
+        </article>
+        <article class="role-card role-card--locked">
+          <h3 class="role-card__name">???</h3>
+          <p class="role-card__desc">Роль скрыта. Появится на плейтесте.</p>
+          <span class="role-card__tag">закрыто</span>
+        </article>
+        <article class="role-card role-card--locked">
+          <h3 class="role-card__name">???</h3>
+          <p class="role-card__desc">Роль скрыта. Появится на плейтесте.</p>
+          <span class="role-card__tag">закрыто</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- СМЕНА 10 МИНУТ -->
+    <section class="section section--dark" id="shift">
+      <div class="section__head">
+        <span class="section__index">04</span>
+        <h2 class="section__title">Смена длится 10 минут</h2>
+        <p class="section__lead">Полезность падает. На 40 — обыск. На 15 — допрос.</p>
+      </div>
+      <div class="utility" data-utility>
+        <div class="utility__meter">
+          <div class="utility__bar"><div class="utility__fill" data-utility-fill></div></div>
+          <div class="utility__marks" aria-hidden="true">
+            <span class="utility__mark" style="left:40%">40 · обыск</span>
+            <span class="utility__mark" style="left:15%">15 · допрос</span>
+          </div>
+          <div class="utility__value" data-utility-value>100</div>
+        </div>
+        <div class="utility__actions" style="margin-top: 2rem;">
+          <button class="btn btn--small" data-utility-act="take">Взять предмет</button>
+          <button class="btn btn--small" data-utility-act="hide">Спрятать под халат</button>
+          <button class="btn btn--small btn--quiet" data-utility-act="talk">Сказать в микрофон</button>
+          <button class="btn btn--small btn--quiet" data-utility-act="reset">Новая смена</button>
+        </div>
+        <div class="utility__log" data-utility-log aria-live="polite" style="margin-top: 1.5rem;"></div>
+      </div>
+    </section>
+
+    <!-- КАРТА ЛАГЕРЯ -->
+    <section class="section" id="camp-map">
+      <div class="section__head">
+        <span class="section__index">05</span>
+        <h2 class="section__title">Карта лагеря</h2>
+        <p class="section__lead">Склад — ближе к центру. Терминал — на маршруте патруля. Камеры — кластерами по 2–3.</p>
+      </div>
+      <div class="mapgen" data-mapgen>
+        <canvas class="mapgen__canvas" width="640" height="440" data-mapgen-canvas></canvas>
+        <div class="mapgen__side">
+          <button class="btn btn--small" data-mapgen-new>Новый лагерь</button>
+          <ul class="mapgen__log" data-mapgen-log></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- БОНУС: ХАЙЛАЙТ -->
+    <section class="section section--dark" id="highlight">
+      <div class="section__head">
+        <span class="section__index">06</span>
+        <h2 class="section__title">Хайлайт-ролик</h2>
+        <p class="section__lead">Собери раскадровку финального видео из событий смены.</p>
+      </div>
+      <div class="highlight" data-highlight>
+        <div class="highlight__pool" data-highlight-pool></div>
+        <div class="highlight__strip" data-highlight-strip></div>
+        <div class="highlight__foot">
+          <button class="btn btn--small" data-highlight-make>Собрать раскадровку</button>
+          <span class="highlight__status" data-highlight-status></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section section--cta" id="playtest">
+      <div class="section__head section__head--center">
+        <span class="section__index">→</span>
+        <h2 class="section__title">Плейтест</h2>
+        <p class="section__lead">Смена — 10 минут. Соберите команду. Остальное — в стеклянном лагере.</p>
+      </div>
+      <form class="cta-form" onsubmit="return false;">
+        <input type="email" class="cta-form__input" placeholder="email" required />
+        <button type="submit" class="btn">Записаться</button>
+      </form>
+      <p class="cta-note">Форма — заглушка для тизера.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>GLASS HOUSE</span>
+    <span>тизер · не правило-бук</span>
+    <a href="#top" data-scroll>наверх</a>
+  </footer>
+
+  <script src="js/shadows.js"></script>
+  <script src="js/glasswall.js"></script>
+  <script src="js/utility.js"></script>
+  <script src="js/mapgen.js"></script>
+  <script src="js/highlight.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
